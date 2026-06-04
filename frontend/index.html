@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="loginPage" class="page active">
+    <div class="login-container">
+      <h1>Inventory Management</h1>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" onclick="togglePage('registerPage')">Register</a></p>
+    </div>
+  </div>
+
+  <!-- Register Page -->
+  <div id="registerPage" class="page">
+    <div class="register-container">
+      <h1>Create Account</h1>
+      <form id="registerForm">
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <input type="tel" id="regPhone" placeholder="Phone Number">
+        <input type="text" id="regAddress" placeholder="Address">
+        <input type="text" id="regCompany" placeholder="Company Name">
+        <input type="text" id="regGST" placeholder="GST Number">
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have an account? <a href="#" onclick="togglePage('loginPage')">Login</a></p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="page">
+    <nav class="navbar">
+      <h2>Admin Dashboard</h2>
+      <div>
+        <button onclick="navigateTo('adminInventory')">Inventory</button>
+        <button onclick="navigateTo('adminCustomers')">Customers</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Inventory Management -->
+    <div id="adminInventory" class="dashboard-section active">
+      <h3>Manage Inventory</h3>
+      
+      <div class="upload-section">
+        <h4>Upload Excel File</h4>
+        <form id="uploadForm">
+          <input type="file" id="excelFile" accept=".xlsx, .xls" required>
+          <button type="submit">Upload Inventory</button>
+        </form>
+        <p style="font-size: 12px; color: #666;">Required columns: productName, sku, quantity, price, category, description</p>
+      </div>
+
+      <div class="inventory-table">
+        <h4>Current Inventory</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>SKU</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTable">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Customers Management -->
+    <div id="adminCustomers" class="dashboard-section">
+      <h3>Manage Customers</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Company Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="customersTable">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Customer Dashboard -->
+  <div id="customerDashboard" class="page">
+    <nav class="navbar">
+      <h2>Customer Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="inventory-section">
+      <h3>Available Products</h3>
+      <div class="filters">
+        <input type="text" id="searchProduct" placeholder="Search products...">
+        <input type="text" id="filterCategory" placeholder="Filter by category...">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>SKU</th>
+            <th>Quantity Available</th>
+            <th>Price</th>
+            <th>Category</th>
+          </tr>
+        </thead>
+        <tbody id="customerInventoryTable">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
